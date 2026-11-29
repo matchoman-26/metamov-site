@@ -74,6 +74,19 @@ a{color:#FFD400}a:hover{color:#FFFFFF}
 </style>
 
 <script>if("scrollRestoration" in history){history.scrollRestoration="manual";}if(location.hash){history.replaceState(null,"",location.pathname+location.search);}window.scrollTo(0,0);window.addEventListener("load",function(){window.scrollTo(0,0);});</script>
+<script>
+/* ===== GOOGLE ANALYTICS — paste your GA4 Measurement ID (looks like G-XXXXXXXXXX) ===== */
+var GA_ID = "";
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+function track(n,o){if(GA_ID&&window.gtag)gtag("event",n,o||{});}
+if(GA_ID){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(g);gtag("js",new Date());gtag("config",GA_ID);}
+document.addEventListener("click",function(e){var a=e.target.closest("a,button");if(!a)return;var t=(a.textContent||"").trim().slice(0,40);
+if(a.id==="hero-watch")track("watch_story_click");
+else if(/whatsapp/i.test(a.href||"")||/whatsapp/i.test(t))track("whatsapp_click");
+else if(/instagram\.com/i.test(a.href||""))track("instagram_click");
+else if(/youtu/i.test(a.href||""))track("youtube_click");
+else if(a.getAttribute("href")==="#join"||a.getAttribute("href")==="#challenge")track("cta_click",{label:t});});
+</script>
 </head>
 <body>
 
@@ -347,7 +360,7 @@ if(CHALLENGE_VIDEO){var cv=document.getElementById('challenge-video');cv.innerHT
 document.getElementById('challenge-form').addEventListener('submit',function(ev){
 ev.preventDefault();var f=ev.target,d={name:f.name.value,phone:f.phone.value,email:f.email.value,goal:f.goal.value};
 var msg=document.getElementById('form-msg');
-sendToSheet(Object.assign({type:'challenge',lang:document.documentElement.lang},d));
+track('challenge_signup');sendToSheet(Object.assign({type:'challenge',lang:document.documentElement.lang},d));
 var text="Hi Mazen! I'd like to join the 21-Day Challenge.%0A%0AName: "+encodeURIComponent(d.name)+"%0AWhatsApp: "+encodeURIComponent(d.phone)+(d.email?"%0AEmail: "+encodeURIComponent(d.email):"")+"%0AGoal: "+encodeURIComponent(d.goal);
 var ar=document.documentElement.lang==="ar",first=d.name.split(" ")[0];
 f.innerHTML=ar?
@@ -383,6 +396,6 @@ document.getElementById("vclose").addEventListener("click",close);
 m.addEventListener("click",function(e){if(e.target===m)close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.style.display==="flex")close();});})();
 </script>
-<script>document.getElementById("news-form").addEventListener("submit",function(e){e.preventDefault();var f=e.target;sendToSheet({type:"newsletter",email:f.email.value,lang:document.documentElement.lang});document.getElementById("news-msg").textContent=document.documentElement.lang==="ar"?"شكراً! تم اشتراكك، وبيوصلك أول إيميل قريباً.":"Thank you! You're subscribed. Look out for our first email soon.";f.reset();});</script>
+<script>document.getElementById("news-form").addEventListener("submit",function(e){e.preventDefault();var f=e.target;track("newsletter_signup");sendToSheet({type:"newsletter",email:f.email.value,lang:document.documentElement.lang});document.getElementById("news-msg").textContent=document.documentElement.lang==="ar"?"شكراً! تم اشتراكك، وبيوصلك أول إيميل قريباً.":"Thank you! You're subscribed. Look out for our first email soon.";f.reset();});</script>
 </body>
 </html>
