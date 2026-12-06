@@ -32,6 +32,18 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
 .top img{height:26px}
 .top a{color:#aaa;font-size:13px;text-decoration:none}
+.hero{display:flex;align-items:center;gap:18px;background:radial-gradient(circle at 30% 20%,#262200,#1b1b1b 60%);border-radius:22px;padding:18px;margin-bottom:12px}
+.ring{position:relative;width:150px;height:150px;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-linecap:round;transition:stroke-dashoffset .8s ease}
+.ring .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring .c b{font-family:Montserrat;font-size:34px;font-weight:900;line-height:1}
+.ring .c span{font-size:10px;color:#aaa;text-transform:uppercase;letter-spacing:.1em;margin-top:4px}
+.leg{flex:1;min-width:0}
+.leg h3{font-size:18px;margin-bottom:4px}
+.leg p{font-size:13px;color:#aaa;margin-bottom:10px}
+.li{display:flex;align-items:center;gap:8px;font-size:12px;color:#ccc;margin:5px 0}
+.li i{width:10px;height:10px;border-radius:50%;flex:none}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
 .stat{background:#1b1b1b;border-radius:14px;padding:12px 8px;text-align:center}
 .stat b{display:block;font-family:Montserrat;font-size:24px;color:#FFD400}
@@ -91,6 +103,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 
 <div id="app"><div class="wrap">
   <div class="top"><img src="../logo-white.png" alt="Meta Mov"><a href="../">← metamov.me</a></div>
+  <div class="hero"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#2a2a2a" stroke-width="10"/><circle id="rOut" cx="60" cy="60" r="52" stroke="#FFD400" stroke-width="10" stroke-dasharray="326.7" stroke-dashoffset="326.7"/><circle cx="60" cy="60" r="38" stroke="#2a2a2a" stroke-width="10"/><circle id="rIn" cx="60" cy="60" r="38" stroke="#F7F7F7" stroke-width="10" stroke-dasharray="238.8" stroke-dashoffset="238.8"/></svg><div class="c"><b id="rPct">0%</b><span id="rLbl">Today</span></div></div><div class="leg"><h3 id="hMsg">Let's go</h3><p id="hSub">Tick your 4 habits to close the ring.</p><div class="li"><i style="background:#F7F7F7"></i><span id="lIn">Today: 0 of 4</span></div><div class="li"><i style="background:#FFD400"></i><span id="lOut">Challenge: 0 of 21 days</span></div></div></div>
   <div class="stats">
     <div class="stat"><b id="sDone">0</b><span>Days done</span></div>
     <div class="stat"><b id="sStreak">0</b><span>Day streak</span></div>
@@ -190,6 +203,12 @@ function render(){
   var t=today(),dn=doneCount();
   $("sDone").textContent=dn;$("sStreak").textContent=streak();$("sLeft").textContent=21-dn;
   $("pbar").style.width=(dn/21*100)+"%";
+  var a0=P[sel]||[0,0,0,0],hc=a0.filter(Boolean).length;
+  $("rIn").style.strokeDashoffset=238.8*(1-hc/4);$("rOut").style.strokeDashoffset=326.7*(1-dn/21);
+  $("rPct").textContent=Math.round(hc/4*100)+"%";$("rLbl").textContent=sel===t?"Today":"Day "+sel;
+  $("lIn").textContent=(sel===t?"Today":"Day "+sel)+": "+hc+" of 4 habits";$("lOut").textContent="Challenge: "+dn+" of 21 days";
+  var msgs=[["Let's go","Tick your 4 habits to close the ring."],["Good start","3 to go. Keep moving."],["Halfway there","2 more habits to close the ring."],["Almost!","One more habit to close the ring."],["Ring closed 🔥","Day done. Share it in the group."]];
+  $("hMsg").textContent=msgs[hc][0];$("hSub").textContent=msgs[hc][1];
   var pre=$("pre");
   if(t<1){var n=1-t;pre.style.display="block";pre.innerHTML="Starts <b>9 December</b>. "+n+" day"+(n>1?"s":"")+" to go. Have a look around."}
   else if(t>21){pre.style.display="block";pre.innerHTML="The 21-Day Challenge has finished. Well done! Keep the habits going."}
