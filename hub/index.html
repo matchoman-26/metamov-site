@@ -63,7 +63,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 .nav{width:42px;height:42px;border-radius:12px;background:#1b1b1b;font-size:20px;font-weight:800;color:#FFD400;flex:none}
 .nav:disabled{opacity:.25}
 .new{text-align:center;font-size:12px;color:#aaa;margin-bottom:12px}
-.jump{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 -16px 14px;padding:10px 16px;position:sticky;top:0;z-index:8;background:rgba(17,17,17,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.jump{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:-6px -16px 12px;padding:8px 16px;position:sticky;top:0;z-index:8;background:rgba(17,17,17,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .jump button{background:#1b1b1b;border:1px solid #333;border-radius:12px;padding:11px 4px;font-weight:700;font-size:13px}
 .jump button:active{background:#FFD400;color:#111}
 #totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;background:#FFD400;color:#111;font-size:22px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
@@ -109,6 +109,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 
 <div id="app"><div class="wrap">
   <div class="top"><img src="../logo-white.png" alt="Meta Mov"><a href="../">← metamov.me</a></div>
+  <div class="jump"><button data-j="cCheck">✅ Check-in</button><button data-j="cMove">💪 Workout</button><button data-j="cFuel">🍽 Meals</button></div>
   <div class="hero"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" stroke="#2a2a2a" stroke-width="10"/><circle id="rOut" cx="60" cy="60" r="52" stroke="#FFD400" stroke-width="10" stroke-dasharray="326.7" stroke-dashoffset="326.7"/><circle cx="60" cy="60" r="38" stroke="#2a2a2a" stroke-width="10"/><circle id="rIn" cx="60" cy="60" r="38" stroke="#F7F7F7" stroke-width="10" stroke-dasharray="238.8" stroke-dashoffset="238.8"/></svg><div class="c"><b id="rPct">0%</b><span id="rLbl">Today</span></div></div><div class="leg"><h3 id="hMsg">Let's go</h3><p id="hSub">Tick your 4 habits to close the ring.</p><div class="li"><i style="background:#F7F7F7"></i><span id="lIn">Today: 0 of 4</span></div><div class="li"><i style="background:#FFD400"></i><span id="lOut">Challenge: 0 of 21 days</span></div></div></div>
   <div class="stats">
     <div class="stat"><b id="sDone">0</b><span>Days done</span></div>
@@ -228,7 +229,6 @@ function render(){
   var w=Math.floor((sel-1)/7),wk=WEEK[w],wo=W[sel-1],m=M[sel-1],a=P[sel]||[0,0,0,0];
   var dt=new Date(START.getTime()+(sel-1)*864e5+3*36e5),ds=dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
   var x='<div class="dayhead"><button class="nav" data-n="-1"'+(sel<=1?' disabled':'')+'>‹</button><h2>Day '+sel+' <span class="y">of 21</span><span class="d">'+ds+(sel===t?' · Today':'')+' · '+wk.t+'</span></h2><button class="nav" data-n="1"'+(sel>=21?' disabled':'')+'>›</button></div>';
-  x+='<div class="jump"><button data-j="cCheck">✅ Check-in</button><button data-j="cMove">💪 Workout</button><button data-j="cFuel">🍽 Meals</button></div>';
   x+='<p class="new">A new workout and new meals every day. Tap any day above or use the arrows.</p>';
   x+='<div class="win" id="win">Day '+sel+' complete! Post it in the group 🎉</div>';
   x+='<div class="card" id="cCheck"><h3>Your daily check-in</h3>';
