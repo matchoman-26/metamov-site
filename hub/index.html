@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>21-Day Challenge Hub · Meta Mov</title>
+<link rel="icon" href="../icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:#111;color:#F7F7F7;font-family:Inter,system-ui,sans-serif;line-height:1.5;overflow-x:hidden;min-height:100vh}
+h1,h2,h3{font-family:Montserrat,sans-serif;font-weight:800;line-height:1.15}
+.y{color:#FFD400}
+.wrap{max-width:640px;margin:0 auto;padding:16px}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
+.btn{display:block;width:100%;background:#FFD400;color:#111;font-family:Montserrat,sans-serif;font-weight:800;padding:14px;border-radius:12px;text-align:center;text-decoration:none;font-size:15px}
+.btn.ghost{background:#1b1b1b;color:#F7F7F7;border:1px solid #333}
+/* gate */
+#gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
+#gate .box{width:100%;max-width:380px;text-align:center}
+#gate img{height:40px;margin-bottom:22px}
+#gate h1{font-size:26px;margin-bottom:8px}
+#gate p{color:#aaa;font-size:14px;margin-bottom:20px}
+#gate input{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#1b1b1b;color:#fff;font-size:16px;margin-bottom:12px;text-align:center}
+#err{color:#ff6b6b;font-size:13px;min-height:20px;margin-top:10px}
+#app{display:none}
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.top img{height:26px}
+.top a{color:#aaa;font-size:13px;text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.stat{background:#1b1b1b;border-radius:14px;padding:12px 8px;text-align:center}
+.stat b{display:block;font-family:Montserrat;font-size:24px;color:#FFD400}
+.stat span{font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:.06em}
+.bar{height:8px;background:#262626;border-radius:8px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;width:0;background:#FFD400;transition:width .4s}
+/* day strip */
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:18px}
+.dot{aspect-ratio:1;border-radius:10px;background:#1b1b1b;border:1px solid #2c2c2c;font-weight:700;font-size:13px;color:#aaa;display:flex;align-items:center;justify-content:center}
+.dot.done{background:#FFD400;color:#111;border-color:#FFD400}
+.dot.today{border:2px solid #FFD400;color:#fff}
+.dot.sel{outline:2px solid #fff;outline-offset:1px}
+.dot.future{opacity:.55}
+.wk{font-size:11px;color:#777;text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px}
+/* cards */
+.card{background:#1b1b1b;border-radius:18px;padding:18px;margin-bottom:14px}
+.card h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#FFD400;margin-bottom:10px}
+.card h2{font-size:22px;margin-bottom:6px}
+.sub{color:#aaa;font-size:13px;margin-bottom:10px}
+.ex{display:flex;gap:10px;margin:7px 0;font-size:15px}
+.ex i{font-style:normal;color:#FFD400;font-weight:800;min-width:18px}
+.meal{padding:10px 0;border-top:1px solid #2a2a2a}
+.meal:first-of-type{border-top:0}
+.meal small{display:block;color:#FFD400;font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.meal em{font-style:normal;color:#aaa;font-size:12px}
+.habit{display:flex;align-items:center;gap:12px;padding:13px 4px;border-top:1px solid #2a2a2a;width:100%;text-align:left;font-size:16px;font-weight:500}
+.habit:first-of-type{border-top:0}
+.box{width:28px;height:28px;border-radius:8px;border:2px solid #555;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;color:#111}
+.habit.on .box{background:#FFD400;border-color:#FFD400}
+.habit.on span{color:#aaa;text-decoration:line-through}
+.win{display:none;background:#FFD400;color:#111;border-radius:14px;padding:14px;font-weight:700;text-align:center;margin-bottom:14px}
+.note{font-size:12px;color:#777;margin:14px 0}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border-radius:10px;background:#1b1b1b;font-weight:700;font-size:14px;color:#aaa}
+.tabs button.on{background:#F7F7F7;color:#111}
+.pre{background:#1b1b1b;border:1px dashed #FFD400;border-radius:14px;padding:12px;text-align:center;font-size:14px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<div id="gate">
+  <div class="box">
+    <img src="../logo-white.png" alt="Meta Mov">
+    <h1>21-Day Challenge <span class="y">Hub</span></h1>
+    <p>Members only. Enter the password from the WhatsApp group.</p>
+    <input id="pw" type="password" placeholder="Password" autocomplete="off" autocapitalize="off">
+    <button class="btn" id="go">Unlock</button>
+    <div id="err"></div>
+  </div>
+</div>
+
+<div id="app"><div class="wrap">
+  <div class="top"><img src="../logo-white.png" alt="Meta Mov"><a href="../">← metamov.me</a></div>
+  <div class="stats">
+    <div class="stat"><b id="sDone">0</b><span>Days done</span></div>
+    <div class="stat"><b id="sStreak">0</b><span>Day streak</span></div>
+    <div class="stat"><b id="sLeft">21</b><span>To go</span></div>
+  </div>
+  <div class="bar"><i id="pbar"></i></div>
+  <div class="strip" id="strip"></div>
+  <div id="pre" class="pre" style="display:none"></div>
+  <div id="day"></div>
+  <a class="btn ghost" id="wa" target="_blank" rel="noopener" style="margin-bottom:10px">Check in on WhatsApp</a>
+  <button class="btn ghost" id="reset" style="font-size:13px;padding:10px">Reset my progress</button>
+  <p class="note">Flexible ideas, not a prescribed diet or medical advice. Move at your own pace, skip anything painful and check with your doctor if unsure. Progress is saved on this phone only.</p>
+</div></div>
+
+<script>
+var GA_ID="G-51LC7Z2V3G",WHATSAPP_GROUP="https://chat.whatsapp.com/IR8Rgv5WBB3DhHoNwf4GQR";
+var PASS_HASH="3ba1c39dd135b779c099601ccc16cc910319ea09af15ff85cc6a84ddac423623"; // sha256 of the password (lowercase)
+var START=new Date("2026-12-08T00:00:00+03:00");
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+function track(n,o){if(GA_ID&&window.gtag)gtag("event",n,o||{});}
+if(GA_ID){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(g);gtag("js",new Date());gtag("config",GA_ID);}
+
+var WEEK=[
+ {t:"Week 1 · Build the habit",c:"3 min warm-up, then 3 rounds of 5 exercises (30 sec work / 30 sec rest), then 2 min cooldown."},
+ {t:"Week 2 · Build momentum",c:"3 min warm-up, then 3 rounds of 5 exercises (35 sec work / 25 sec rest), then 2 min cooldown."},
+ {t:"Week 3 · Finish stronger",c:"3 min warm-up, then 3 rounds of 5 exercises (40 sec work / 20 sec rest), then 2 min cooldown."}];
+// [title, exercises or null, plan text or null]
+var W=[
+["Full Body Reset",["Bodyweight squats","Wall push-ups","Glute bridges","Standing knee raises","Bird dogs"]],
+["Walk Your Way to Fitness",null,"3 min easy walk, 14 min brisk walk, 3 min easy walk."],
+["Lower Body Strength",["Chair squats","Supported reverse lunges","Glute bridges","Calf raises","Standing side leg raises"]],
+["Core and Stability",["Dead bugs","Bird dogs","Heel taps","Modified plank","Glute bridges"]],
+["Low-Impact Cardio",["Marching in place","Step jacks","Shadow boxing","Standing knee drives","Side steps"]],
+["Upper Body Strength",["Incline push-ups","Arm circles","Shoulder blade squeezes","Wall slides","Wall plank shoulder taps"]],
+["Recovery and Mobility",["Cat-cow","Hip flexor stretch","Thoracic rotations","Hamstring stretch","Child's pose"],"Spend 4 min per movement, alternating sides and resting as needed."],
+["Full Body Strength",["Squat to overhead reach","Incline push-ups","Reverse lunges","Bird dogs","Standing cross-body crunches"]],
+["Interval Walking",null,"3 min easy, then 7 rounds of 1 min fast / 1 min moderate, then 3 min easy."],
+["Legs and Glutes",["Sumo squats","Glute bridges","Supported split squats","Calf raises","Bodyweight good mornings"]],
+["Stronger Core",["Dead bugs","Modified side plank (left)","Modified side plank (right)","Bird dogs","Seated knee lifts"]],
+["Cardio Burn",["Fast marching","Shadow boxing","Step jacks","Standing mountain climbers","Lateral steps"]],
+["Upper Body and Posture",["Incline push-ups","Wall angels","Prone Y raises","Wall plank shoulder taps","Standing arm pulses"]],
+["Mindful Movement",null,"10 min relaxed walking, 5 min full-body stretching, 5 min gentle mobility and breathing."],
+["Total Body Challenge",["Bodyweight squats","Incline push-ups","Alternating reverse lunges","Standing mountain climbers","Modified plank"]],
+["Power Walk",null,"3 min easy, then 5 rounds of 2 min fast / 1 min moderate, then 2 min easy."],
+["Lower Body Challenge",["Squats","Supported reverse lunges","Wall sit","Glute bridges","Calf raises"]],
+["Core Challenge",["Modified plank","Dead bugs","Heel taps","Bird dogs","Standing cross-body crunches"]],
+["Cardio Challenge",["Step jacks","Fast marching","Shadow boxing","Standing knee drives","Squat to reach"]],
+["Restore and Recharge",["Hip mobility","Shoulder mobility","Hamstring stretches","Thoracic rotations","Gentle full-body stretching"],"Spend 4 min per category, with breaks."],
+["The MetaMov Final Challenge",["Squats","Wall push-ups","Glute bridges","Standing knee raises","Bird dogs"],"Repeat Day 1 using 30 sec work / 30 sec rest to compare your progress."]];
+var M=[
+["Greek yogurt (250 g), oats and berries",25,"Grilled chicken (120 g), rice and salad",37,"Salmon (120 g), potatoes and broccoli",26],
+["3 eggs, cottage cheese (100 g) and toast",30,"Tuna (120 g drained) and chickpea salad",30,"Lean beef (120 g), roasted vegetables and quinoa",32],
+["Overnight oats with skyr (250 g) and banana",27,"Turkey breast (120 g) wholegrain wrap and greens",35,"Cod (150 g), rice and green beans",32],
+["2 eggs, egg whites (150 g), spinach and toast",29,"Chicken shawarma bowl (120 g chicken), hummus and salad",37,"Lentils (1 cup) with Greek yogurt (150 g) and vegetables",33],
+["Cottage cheese (250 g), apple and walnuts",28,"Salmon (120 g) quinoa salad",26,"Turkey meatballs (120 g), tomato sauce and pasta",30],
+["Greek yogurt (250 g), dates and almonds",25,"Lean beef (120 g) wholegrain sandwich and salad",32,"Chicken (120 g) vegetable stir-fry and rice",37],
+["Shakshuka with 3 eggs and Greek yogurt (100 g)",29,"Shrimp (150 g), avocado and rice bowl",34,"Firm tofu (200 g), edamame (100 g) and vegetables",35],
+["Skyr (250 g), granola and strawberries",27,"Chicken (120 g) fattoush with wholegrain pita",37,"Lean beef kofta (120 g), bulgur and salad",32],
+["2 eggs, smoked salmon (80 g) and toast",27,"Tuna (120 g drained), white bean and tomato bowl",30,"Turkey breast (120 g), sweet potato and greens",35],
+["Greek yogurt (250 g) smoothie with oats and mango",25,"Lean beef (120 g) burrito bowl with rice and salsa",32,"Sea bass (150 g), roasted potatoes and vegetables",32],
+["Cottage cheese (250 g), berries and toast",28,"Chicken (120 g) pesto pasta with spinach",37,"Chickpeas (1 cup), tofu (150 g) and vegetable curry",30],
+["3 eggs, labneh (100 g) and wholegrain pita",25,"Shrimp (150 g) quinoa tabbouleh",34,"Salmon (120 g), couscous and asparagus",26],
+["Skyr (250 g), banana and peanut butter",27,"Turkey (120 g) hummus wrap with cucumber",35,"Chicken (120 g) kabsa-style rice and salad",37],
+["2 eggs, cottage cheese (150 g) and tomatoes",29,"Lentil soup (1 cup cooked lentils) and skyr (150 g)",34,"Lean beef (120 g) fajitas with peppers and tortillas",32],
+["Greek yogurt (250 g), chia and peach",25,"Salmon (120 g) wholegrain wrap and salad",26,"Chicken (120 g), baked potato and green beans",37],
+["Egg white (150 g) and 2 egg omelette with mushrooms",29,"Lean beef (120 g) quinoa bowl with greens",32,"Shrimp (150 g) tomato pasta and spinach",34],
+["Cottage cheese (250 g), pineapple and oats",28,"Chicken (120 g) avocado sandwich and vegetables",37,"Cod (150 g), lentil salad and roasted carrots",32],
+["Skyr (250 g), apple and cinnamon oats",27,"Tuna (120 g drained) baked potato and salad",30,"Turkey (120 g) burger, wholegrain bun and slaw",35],
+["3 eggs, Greek yogurt (100 g) and avocado toast",29,"Tofu (200 g) and edamame (100 g) rice bowl",35,"Lean beef (120 g) stew with potatoes and carrots",32],
+["Greek yogurt (250 g), banana and cocoa oats",25,"Chicken (120 g) Mediterranean couscous salad",37,"Salmon (120 g), sweet potato and spinach",26],
+["2 eggs, cottage cheese (150 g) and wholegrain toast",29,"Turkey (120 g), roasted vegetable and hummus bowl",35,"Chicken (120 g) fajita bowl with beans and rice",37]];
+var TIPS=["Prepare two protein sources ahead of time to make weekday meals easier.","Keep convenient options such as eggs, yogurt, canned tuna and beans available.","Choose meals you enjoy and can realistically repeat after the challenge."];
+var HABITS=["20 minutes of movement","Protein in every main meal","Daily hydration goal","Community check-in"];
+var KEY="mm21_progress_v1",P={},sel=1;
+try{P=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}}
+function $(i){return document.getElementById(i)}
+function today(){var n=Math.floor((Date.now()-START.getTime())/864e5)+1;return n}
+function isDone(d){var a=P[d]||[];return a.length===4&&a.every(Boolean)}
+function doneCount(){var c=0;for(var d=1;d<=21;d++)if(isDone(d))c++;return c}
+function streak(){var t=Math.min(Math.max(today(),0),21),s=0,d=t;if(d>=1&&!isDone(d))d--;while(d>=1&&isDone(d)){s++;d--}return s}
+async function sha(s){var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")}
+async function unlock(){
+  var v=$("pw").value.trim().toLowerCase();
+  if(!v)return;
+  var ok=false;try{ok=(await sha(v))===PASS_HASH}catch(e){$("err").textContent="Please open this page over https.";return}
+  if(ok){try{localStorage.setItem("mm21_ok","1")}catch(e){}track("hub_unlock");show()}
+  else{$("err").textContent="That password isn't right. Check the WhatsApp group."}
+}
+function show(){
+  $("gate").style.display="none";$("app").style.display="block";
+  $("wa").href=WHATSAPP_GROUP;
+  var t=today();sel=t<1?1:(t>21?21:t);
+  render();
+}
+function render(){
+  var t=today(),dn=doneCount();
+  $("sDone").textContent=dn;$("sStreak").textContent=streak();$("sLeft").textContent=21-dn;
+  $("pbar").style.width=(dn/21*100)+"%";
+  var pre=$("pre");
+  if(t<1){var n=1-t;pre.style.display="block";pre.innerHTML="Starts <b>8 December</b>. "+n+" day"+(n>1?"s":"")+" to go. Have a look around."}
+  else if(t>21){pre.style.display="block";pre.innerHTML="The 21-Day Challenge has finished. Well done! Keep the habits going."}
+  else pre.style.display="none";
+  var h="";
+  for(var d=1;d<=21;d++){
+    h+='<button class="dot'+(isDone(d)?" done":"")+(d===t?" today":"")+(d===sel?" sel":"")+(d>t&&t>=1?" future":"")+'" data-d="'+d+'" aria-label="Day '+d+'">'+d+'</button>';
+  }
+  $("strip").innerHTML=h;
+  var w=Math.floor((sel-1)/7),wk=WEEK[w],wo=W[sel-1],m=M[sel-1],a=P[sel]||[0,0,0,0];
+  var x='<p class="wk">'+wk.t+' · Day '+sel+(sel===t?' · Today':'')+'</p>';
+  x+='<div class="win" id="win">Day '+sel+' complete! Post it in the group 🎉</div>';
+  x+='<div class="card"><h3>Your daily check-in</h3>';
+  for(var i=0;i<4;i++)x+='<button class="habit'+(a[i]?" on":"")+'" data-h="'+i+'"><div class="box">'+(a[i]?"✓":"")+'</div><span>'+HABITS[i]+'</span></button>';
+  x+='</div>';
+  x+='<div class="card"><h3>Move · 20 minutes</h3><h2>'+wo[0]+'</h2>';
+  if(wo[1]){x+='<p class="sub">'+wk.c+'</p>';wo[1].forEach(function(e,i){x+='<div class="ex"><i>'+(i+1)+'</i><span>'+e+'</span></div>'});if(wo[2])x+='<p class="sub" style="margin-top:8px">'+wo[2]+'</p>'}
+  else x+='<p style="font-size:15px">'+wo[2]+'</p>';
+  x+='<p class="sub" style="margin-top:10px">Use a chair or wall for support, take extra breaks, skip painful moves. Any activity counts toward your 20 minutes.</p></div>';
+  x+='<div class="card"><h3>Fuel · Protein at every meal</h3>';
+  [["Breakfast",0],["Lunch",2],["Dinner",4]].forEach(function(r){x+='<div class="meal"><small>'+r[0]+'</small>'+m[r[1]]+' <em>~'+m[r[1]+1]+' g protein</em></div>'});
+  x+='<p class="sub" style="margin-top:10px">Tip: '+TIPS[w]+'</p></div>';
+  $("day").innerHTML=x;
+  if(isDone(sel))$("win").style.display="block";
+}
+document.addEventListener("click",function(e){
+  var d=e.target.closest(".dot");if(d){sel=+d.dataset.d;render();return}
+  var h=e.target.closest(".habit");if(h){
+    var i=+h.dataset.h,a=P[sel]||[0,0,0,0];a[i]=a[i]?0:1;P[sel]=a;save();
+    track("habit_check",{day:sel,habit:i});
+    var was=isDone(sel);render();
+    if(isDone(sel)){track("day_complete",{day:sel});if(doneCount()===21)track("challenge_complete")}
+  }
+});
+$("go").onclick=unlock;
+$("pw").addEventListener("keydown",function(e){if(e.key==="Enter")unlock()});
+$("reset").onclick=function(){if(confirm("Reset all your progress on this phone?")){P={};save();render()}};
+try{if(localStorage.getItem("mm21_ok")==="1")show()}catch(e){}
+</script>
+</body>
+</html>
