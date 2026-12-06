@@ -63,6 +63,12 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 .nav{width:42px;height:42px;border-radius:12px;background:#1b1b1b;font-size:20px;font-weight:800;color:#FFD400;flex:none}
 .nav:disabled{opacity:.25}
 .new{text-align:center;font-size:12px;color:#aaa;margin-bottom:12px}
+.jump{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.jump button{background:#1b1b1b;border:1px solid #333;border-radius:12px;padding:11px 4px;font-weight:700;font-size:13px}
+.jump button:active{background:#FFD400;color:#111}
+#totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;background:#FFD400;color:#111;font-size:22px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .25s;z-index:9}
+#totop.on{opacity:1;pointer-events:auto}
+.card{scroll-margin-top:12px}
 .wk{font-size:11px;color:#777;text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px}
 /* cards */
 .card{background:#1b1b1b;border-radius:18px;padding:18px;margin-bottom:14px}
@@ -118,6 +124,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
   <p class="note">Flexible ideas, not a prescribed diet or medical advice. Move at your own pace, skip anything painful and check with your doctor if unsure. Progress is saved on this phone only.</p>
 </div></div>
 
+<button id="totop" aria-label="Back to top">↑</button>
 <script>
 var GA_ID="G-51LC7Z2V3G",WHATSAPP_GROUP="https://chat.whatsapp.com/IR8Rgv5WBB3DhHoNwf4GQR";
 var PASS_HASH="3ba1c39dd135b779c099601ccc16cc910319ea09af15ff85cc6a84ddac423623"; // sha256 of the password (lowercase)
@@ -221,22 +228,26 @@ function render(){
   var w=Math.floor((sel-1)/7),wk=WEEK[w],wo=W[sel-1],m=M[sel-1],a=P[sel]||[0,0,0,0];
   var dt=new Date(START.getTime()+(sel-1)*864e5+3*36e5),ds=dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
   var x='<div class="dayhead"><button class="nav" data-n="-1"'+(sel<=1?' disabled':'')+'>‹</button><h2>Day '+sel+' <span class="y">of 21</span><span class="d">'+ds+(sel===t?' · Today':'')+' · '+wk.t+'</span></h2><button class="nav" data-n="1"'+(sel>=21?' disabled':'')+'>›</button></div>';
+  x+='<div class="jump"><button data-j="cCheck">✅ Check-in</button><button data-j="cMove">💪 Workout</button><button data-j="cFuel">🍽 Meals</button></div>';
   x+='<p class="new">A new workout and new meals every day. Tap any day above or use the arrows.</p>';
   x+='<div class="win" id="win">Day '+sel+' complete! Post it in the group 🎉</div>';
-  x+='<div class="card"><h3>Your daily check-in</h3>';
+  x+='<div class="card" id="cCheck"><h3>Your daily check-in</h3>';
   for(var i=0;i<4;i++)x+='<button class="habit'+(a[i]?" on":"")+'" data-h="'+i+'"><div class="box">'+(a[i]?"✓":"")+'</div><span>'+HABITS[i]+'</span></button>';
   x+='</div>';
-  x+='<div class="card"><h3>Day '+sel+' workout · 20 minutes</h3><h2>'+wo[0]+'</h2>';
+  x+='<div class="card" id="cMove"><h3>Day '+sel+' workout · 20 minutes</h3><h2>'+wo[0]+'</h2>';
   if(wo[1]){x+='<p class="sub">'+wk.c+'</p>';wo[1].forEach(function(e,i){x+='<div class="ex"><i>'+(i+1)+'</i><span>'+e+'</span></div>'});if(wo[2])x+='<p class="sub" style="margin-top:8px">'+wo[2]+'</p>'}
   else x+='<p style="font-size:15px">'+wo[2]+'</p>';
   x+='<p class="sub" style="margin-top:10px">Use a chair or wall for support, take extra breaks, skip painful moves. Any activity counts toward your 20 minutes.</p></div>';
-  x+='<div class="card"><h3>Day '+sel+' meals · Protein at every meal</h3>';
+  x+='<div class="card" id="cFuel"><h3>Day '+sel+' meals · Protein at every meal</h3>';
   [["Breakfast",0],["Lunch",2],["Dinner",4]].forEach(function(r){x+='<div class="meal"><small>'+r[0]+'</small>'+m[r[1]]+' <em>~'+m[r[1]+1]+' g protein</em></div>'});
   x+='<p class="sub" style="margin-top:10px">Tip: '+TIPS[w]+'</p></div>';
   $("day").innerHTML=x;
   if(isDone(sel))$("win").style.display="block";
 }
+window.addEventListener("scroll",function(){$("totop").classList.toggle("on",scrollY>500)},{passive:true});
 document.addEventListener("click",function(e){
+  if(e.target.closest("#totop")){scrollTo({top:0,behavior:"smooth"});return}
+  var j=e.target.closest(".jump button");if(j){$(j.dataset.j).scrollIntoView({behavior:"smooth"});return}
   var nv=e.target.closest(".nav");if(nv){sel=Math.min(21,Math.max(1,sel+ +nv.dataset.n));render();window.scrollTo({top:$("strip").offsetTop-10,behavior:"smooth"});return}
   var d=e.target.closest(".dot");if(d){sel=+d.dataset.d;render();return}
   var h=e.target.closest(".habit");if(h){
