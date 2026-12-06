@@ -20,11 +20,12 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 .btn.ghost{background:#1b1b1b;color:#F7F7F7;border:1px solid #333}
 /* gate */
 #gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px}
-#gate .box{width:100%;max-width:380px;text-align:center}
+#gate .gbox{width:100%;max-width:380px;text-align:center;background:#1b1b1b;border:1px solid #2a2a2a;border-radius:22px;padding:32px 22px}
+#gate .tag{display:inline-block;background:#FFD400;color:#111;font-family:Montserrat;font-weight:800;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:20px;margin-bottom:14px}
 #gate img{height:40px;margin-bottom:22px}
 #gate h1{font-size:26px;margin-bottom:8px}
 #gate p{color:#aaa;font-size:14px;margin-bottom:20px}
-#gate input{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#1b1b1b;color:#fff;font-size:16px;margin-bottom:12px;text-align:center}
+#gate input{width:100%;padding:14px;border-radius:12px;border:1px solid #333;background:#111;color:#fff;font-size:16px;margin-bottom:12px;text-align:center}
 #err{color:#ff6b6b;font-size:13px;min-height:20px;margin-top:10px}
 #app{display:none}
 /* top */
@@ -44,6 +45,12 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 .dot.today{border:2px solid #FFD400;color:#fff}
 .dot.sel{outline:2px solid #fff;outline-offset:1px}
 .dot.future{opacity:.55}
+.dayhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.dayhead h2{font-size:24px;text-align:center}
+.dayhead .d{display:block;font-family:Inter;font-weight:500;font-size:13px;color:#aaa;margin-top:2px}
+.nav{width:42px;height:42px;border-radius:12px;background:#1b1b1b;font-size:20px;font-weight:800;color:#FFD400;flex:none}
+.nav:disabled{opacity:.25}
+.new{text-align:center;font-size:12px;color:#aaa;margin-bottom:12px}
 .wk{font-size:11px;color:#777;text-transform:uppercase;letter-spacing:.08em;margin:0 0 6px}
 /* cards */
 .card{background:#1b1b1b;border-radius:18px;padding:18px;margin-bottom:14px}
@@ -71,10 +78,11 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 </head>
 <body>
 <div id="gate">
-  <div class="box">
+  <div class="gbox">
     <img src="../logo-white.png" alt="Meta Mov">
+    <div class="tag">Members only</div>
     <h1>21-Day Challenge <span class="y">Hub</span></h1>
-    <p>Members only. Enter the password from the WhatsApp group.</p>
+    <p>Your daily workouts, meals and check-in. Enter the password from the WhatsApp group.</p>
     <input id="pw" type="password" placeholder="Password" autocomplete="off" autocapitalize="off">
     <button class="btn" id="go">Unlock</button>
     <div id="err"></div>
@@ -100,7 +108,7 @@ button{font:inherit;cursor:pointer;border:0;color:inherit;background:none}
 <script>
 var GA_ID="G-51LC7Z2V3G",WHATSAPP_GROUP="https://chat.whatsapp.com/IR8Rgv5WBB3DhHoNwf4GQR";
 var PASS_HASH="3ba1c39dd135b779c099601ccc16cc910319ea09af15ff85cc6a84ddac423623"; // sha256 of the password (lowercase)
-var START=new Date("2026-12-08T00:00:00+03:00");
+var START=new Date("2026-12-09T00:00:00+03:00");
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
 function track(n,o){if(GA_ID&&window.gtag)gtag("event",n,o||{});}
 if(GA_ID){var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(g);gtag("js",new Date());gtag("config",GA_ID);}
@@ -183,7 +191,7 @@ function render(){
   $("sDone").textContent=dn;$("sStreak").textContent=streak();$("sLeft").textContent=21-dn;
   $("pbar").style.width=(dn/21*100)+"%";
   var pre=$("pre");
-  if(t<1){var n=1-t;pre.style.display="block";pre.innerHTML="Starts <b>8 December</b>. "+n+" day"+(n>1?"s":"")+" to go. Have a look around."}
+  if(t<1){var n=1-t;pre.style.display="block";pre.innerHTML="Starts <b>9 December</b>. "+n+" day"+(n>1?"s":"")+" to go. Have a look around."}
   else if(t>21){pre.style.display="block";pre.innerHTML="The 21-Day Challenge has finished. Well done! Keep the habits going."}
   else pre.style.display="none";
   var h="";
@@ -192,22 +200,25 @@ function render(){
   }
   $("strip").innerHTML=h;
   var w=Math.floor((sel-1)/7),wk=WEEK[w],wo=W[sel-1],m=M[sel-1],a=P[sel]||[0,0,0,0];
-  var x='<p class="wk">'+wk.t+' · Day '+sel+(sel===t?' · Today':'')+'</p>';
+  var dt=new Date(START.getTime()+(sel-1)*864e5+3*36e5),ds=dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'});
+  var x='<div class="dayhead"><button class="nav" data-n="-1"'+(sel<=1?' disabled':'')+'>‹</button><h2>Day '+sel+' <span class="y">of 21</span><span class="d">'+ds+(sel===t?' · Today':'')+' · '+wk.t+'</span></h2><button class="nav" data-n="1"'+(sel>=21?' disabled':'')+'>›</button></div>';
+  x+='<p class="new">A new workout and new meals every day. Tap any day above or use the arrows.</p>';
   x+='<div class="win" id="win">Day '+sel+' complete! Post it in the group 🎉</div>';
   x+='<div class="card"><h3>Your daily check-in</h3>';
   for(var i=0;i<4;i++)x+='<button class="habit'+(a[i]?" on":"")+'" data-h="'+i+'"><div class="box">'+(a[i]?"✓":"")+'</div><span>'+HABITS[i]+'</span></button>';
   x+='</div>';
-  x+='<div class="card"><h3>Move · 20 minutes</h3><h2>'+wo[0]+'</h2>';
+  x+='<div class="card"><h3>Day '+sel+' workout · 20 minutes</h3><h2>'+wo[0]+'</h2>';
   if(wo[1]){x+='<p class="sub">'+wk.c+'</p>';wo[1].forEach(function(e,i){x+='<div class="ex"><i>'+(i+1)+'</i><span>'+e+'</span></div>'});if(wo[2])x+='<p class="sub" style="margin-top:8px">'+wo[2]+'</p>'}
   else x+='<p style="font-size:15px">'+wo[2]+'</p>';
   x+='<p class="sub" style="margin-top:10px">Use a chair or wall for support, take extra breaks, skip painful moves. Any activity counts toward your 20 minutes.</p></div>';
-  x+='<div class="card"><h3>Fuel · Protein at every meal</h3>';
+  x+='<div class="card"><h3>Day '+sel+' meals · Protein at every meal</h3>';
   [["Breakfast",0],["Lunch",2],["Dinner",4]].forEach(function(r){x+='<div class="meal"><small>'+r[0]+'</small>'+m[r[1]]+' <em>~'+m[r[1]+1]+' g protein</em></div>'});
   x+='<p class="sub" style="margin-top:10px">Tip: '+TIPS[w]+'</p></div>';
   $("day").innerHTML=x;
   if(isDone(sel))$("win").style.display="block";
 }
 document.addEventListener("click",function(e){
+  var nv=e.target.closest(".nav");if(nv){sel=Math.min(21,Math.max(1,sel+ +nv.dataset.n));render();window.scrollTo({top:$("strip").offsetTop-10,behavior:"smooth"});return}
   var d=e.target.closest(".dot");if(d){sel=+d.dataset.d;render();return}
   var h=e.target.closest(".habit");if(h){
     var i=+h.dataset.h,a=P[sel]||[0,0,0,0];a[i]=a[i]?0:1;P[sel]=a;save();
