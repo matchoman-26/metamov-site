@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>Meta Mov · Movement for real life · Riyadh</title>
-<meta name="description" content="Helping busy people in Riyadh move more, whatever life throws at them. Join the free 21-Day Challenge with Mazen.">
+<meta name="description" content="Helping busy people in Riyadh move more. Meta Mov Fit Club: bootcamp-style sessions with Mazen, starting in the new year. Register to hear first.">
 <link rel="icon" href="icon.png">
 <style>html{scroll-behavior:smooth}
 html,body{overflow-x:hidden}
@@ -18,7 +18,7 @@ html,body{overflow-x:hidden}
  .lang-m{display:inline !important}
  #challenge-video:not([style*="aspect-ratio: auto"]){aspect-ratio:16/9 !important}
  header img{height:24px !important}
- header a[href="#challenge"]{padding:10px 16px !important;font-size:13px !important}
+ header a[href="#fitclub"]{padding:10px 16px !important;font-size:13px !important}
  .hero h1{font-size:46px !important}
  .hero{padding-top:36px !important}
  h2{font-size:34px !important;line-height:1.02 !important}
@@ -45,7 +45,7 @@ html,body{overflow-x:hidden}
  header .wrap{gap:8px !important;padding-left:16px !important;padding-right:16px !important}
  header img{height:20px !important;width:auto !important}
  header .wrap > div{gap:10px !important;flex:0 1 auto;min-width:0}
- header a[href="#challenge"]{padding:9px 14px !important;font-size:12px !important;white-space:nowrap}
+ header a[href="#fitclub"]{padding:9px 14px !important;font-size:12px !important;white-space:nowrap}
  .lang-m{font-size:13px !important}
  .hero .grid2 > div{min-width:0}
  h1,h2,h3,p,span,a,li,summary{overflow-wrap:anywhere}
@@ -57,6 +57,7 @@ body{width:100%;max-width:100%;position:relative}
 iframe.instagram-media,blockquote.instagram-media{min-width:0 !important;max-width:100% !important;width:100% !important;box-sizing:border-box}
 #hero-media,#challenge-video,[data-reel]{max-width:100%;min-width:0;overflow-x:clip}
 @media (max-width:820px){ .rail-wide > *{flex:0 0 min(336px,88vw) !important} }
+#cd-bar,#challenge{display:none !important}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -83,7 +84,7 @@ if(a.id==="hero-watch")track("watch_story_click");
 else if(/whatsapp/i.test(a.href||"")||/whatsapp/i.test(t))track("whatsapp_click");
 else if(/instagram\.com/i.test(a.href||""))track("instagram_click");
 else if(/youtu/i.test(a.href||""))track("youtube_click");
-else if(a.getAttribute("href")==="#join"||a.getAttribute("href")==="#challenge")track("cta_click",{label:t});});
+else if(a.getAttribute("href")==="#join"||a.getAttribute("href")==="#challenge"||a.getAttribute("href")==="#fitclub")track("cta_click",{label:t});});
 </script>
 </head>
 <body>
@@ -104,12 +105,10 @@ else if(a.getAttribute("href")==="#join"||a.getAttribute("href")==="#challenge")
 </a>
 <nav class="hideM" aria-label="Main" style="display: flex; gap: 32px; font-size: 15px; font-weight: 500">
 <a href="#mazen" style="color: #F7F7F7; text-decoration: none">Meet Mazen</a>
-<a href="#challenge" style="color: #F7F7F7; text-decoration: none">Challenges</a>
-<a href="#riyadh" style="color: #F7F7F7; text-decoration: none">Riyadh Moves</a>
-<a href="#events" style="color: #F7F7F7; text-decoration: none">Events</a>
+<a href="#fitclub" style="color: #F7F7F7; text-decoration: none">Fit Club</a>
 <a href="/ar/" lang="ar" style="color: #A0A0A0; text-decoration: none">العربية</a>
 </nav>
-<div style="display: flex; align-items: center; gap: 14px"><a class="lang-m" href="/ar/" lang="ar" style="color: #F7F7F7; text-decoration: none; font-weight: 600; font-size: 15px">عربي</a><a href="#challenge" style="background: #FFD400; color: #111111; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 999px">Join the challenge</a></div>
+<div style="display: flex; align-items: center; gap: 14px"><a class="lang-m" href="/ar/" lang="ar" style="color: #F7F7F7; text-decoration: none; font-weight: 600; font-size: 15px">عربي</a><a href="#fitclub" style="background: #FFD400; color: #111111; text-decoration: none; font-weight: 700; font-size: 15px; padding: 13px 22px; border-radius: 999px">Register interest</a></div>
 </div>
 </header>
 
@@ -121,7 +120,7 @@ else if(a.getAttribute("href")==="#join"||a.getAttribute("href")==="#challenge")
 <h1 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 92px; line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase">Life is busy.<br><span style="color: #FFD400">Move anyway.</span></h1>
 <p style="margin: 0; font-size: 20px; line-height: 1.55; color: #BDBDBD; max-width: 520px">Helping busy people in Riyadh move more, whatever life throws at them. Led by Mazen: 40, two kids, full-time job, Ironman finisher.</p>
 <div style="display: flex; gap: 14px; flex-wrap: wrap">
-<a href="#challenge" style="background: #FFD400; color: #111111; text-decoration: none; font-weight: 700; font-size: 17px; padding: 18px 30px; border-radius: 999px">Join the free 21-Day Challenge</a>
+<a href="#fitclub" style="background: #FFD400; color: #111111; text-decoration: none; font-weight: 700; font-size: 17px; padding: 18px 30px; border-radius: 999px">Join Meta Mov Fit Club</a>
 <a href="#mazen" id="hero-watch" style="border: 1.5px solid #F7F7F7; color: #F7F7F7; text-decoration: none; font-weight: 600; font-size: 17px; padding: 17px 28px; border-radius: 999px">Watch Mazen's story</a>
 </div>
 </div>
@@ -138,6 +137,28 @@ else if(a.getAttribute("href")==="#join"||a.getAttribute("href")==="#challenge")
 <section class="strip-sec" style="background: #FFD400; color: #111111">
 <div class="wrap strip" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; padding-top: 26px; padding-bottom: 26px; font-family: Montserrat, sans-serif; font-weight: 800; font-size: 22px; text-transform: uppercase">
 <span>No time?</span><span>Too hot?</span><span>Too old?</span><span>Kids?</span><span>Work?</span><span>Move anyway.</span>
+</div>
+</section>
+
+<!-- FIT CLUB -->
+<section id="fitclub" style="padding: 96px 0">
+<div class="wrap">
+<div class="grid2 pad-m" style="background: #FFD400; color: #111111; border-radius: 28px; padding: 48px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase">New for 2027 · Riyadh</span>
+<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 64px; line-height: 0.95; text-transform: uppercase">Meta Mov<br><span style="color: #111111">Fit Club</span></h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55">Bootcamp-style group sessions with Mazen, starting in the new year. Early mornings, all levels, done before work and before the heat. Sweat together, then get on with your day.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 700"><li style="background: #111111; color: #F7F7F7; border-radius: 999px; padding: 8px 14px">Bootcamp</li><li style="background: #111111; color: #F7F7F7; border-radius: 999px; padding: 8px 14px">All levels</li><li style="background: #111111; color: #F7F7F7; border-radius: 999px; padding: 8px 14px">Early mornings</li><li style="background: #111111; color: #F7F7F7; border-radius: 999px; padding: 8px 14px">Community</li></ul>
+</div>
+<form id="fit-form" style="background: #111111; color: #F7F7F7; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 26px; color: #FFD400">Register to hear first</h3>
+<p style="margin: 0; font-size: 15px; color: #BDBDBD">Be first to get dates, location and early spots. No spam.</p>
+<input name="name" required placeholder="Name" aria-label="Name" style="font: inherit; padding: 15px 16px; border-radius: 12px; border: 1.5px solid #111111; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box">
+<input name="whatsapp" type="tel" required placeholder="WhatsApp number" aria-label="WhatsApp number" style="font: inherit; padding: 15px 16px; border-radius: 12px; border: 1.5px solid #111111; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box">
+<input name="email" type="email" placeholder="Email (optional)" aria-label="Email (optional)" style="font: inherit; padding: 15px 16px; border-radius: 12px; border: 1.5px solid #111111; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box">
+<button type="submit" style="font: inherit; font-weight: 800; background: #FFD400; color: #111111; border: 0; border-radius: 999px; padding: 16px; cursor: pointer; font-size: 16px">Register interest</button>
+</form>
+</div>
 </div>
 </section>
 
@@ -284,25 +305,6 @@ else if(a.getAttribute("href")==="#join"||a.getAttribute("href")==="#challenge")
 </div>
 </section>
 
-<!-- RIYADH + EVENTS -->
-<section id="riyadh" style="background: #1E1E1E; padding: 112px 0">
-<div class="wrap" style="max-width: 760px">
-
-<div id="events" style="background: #FFD400; color: #111111; border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 18px">
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase">Coming soon</span>
-<h3 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 40px; line-height: 1; text-transform: uppercase">Meta Mov Fit Club</h3>
-<p style="margin: 0; font-size: 17px; line-height: 1.55">Early-morning, bootcamp-style sessions in Riyadh. Outdoors, all levels, done before the heat and before work. Sweat together, then get on with your day.</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 700">
-<li style="background: #111111; color: #F7F7F7; border-radius: 999px; padding: 8px 14px">Bootcamp</li>
-<li style="background: #111111; color: #F7F7F7; border-radius: 999px; padding: 8px 14px">Run club</li>
-<li style="background: #111111; color: #F7F7F7; border-radius: 999px; padding: 8px 14px">All levels</li>
-<li style="background: #111111; color: #F7F7F7; border-radius: 999px; padding: 8px 14px">Community</li>
-</ul>
-<a href="#join" style="align-self: flex-start; background: #111111; color: #FFD400; text-decoration: none; font-weight: 700; font-size: 16px; padding: 15px 24px; border-radius: 999px">Join the challenge to hear first</a>
-</div>
-</div>
-</section>
-
 <!-- NEWSLETTER / CLOSE -->
 <section style="padding: 112px 0; text-align: center">
 <div class="wrap" style="display: flex; flex-direction: column; align-items: center; gap: 24px">
@@ -354,8 +356,8 @@ var SHEET_URL = "https://script.google.com/macros/s/AKfycbxdo-wtKpCrreHVi-wzOi1e
 function sendToSheet(o){if(!SHEET_URL)return;o.page=location.pathname;fetch(SHEET_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(o)}).catch(function(){});}
 /* ============================================ */
 if(CHALLENGE_START){document.getElementById('start-date').textContent=CHALLENGE_START;}
-if(CHALLENGE_VIDEO){var cv=document.getElementById('challenge-video');cv.innerHTML='';cv.style.aspectRatio='auto';cv.style.overflow='visible';cv.style.border='0';cv.style.background='transparent';cv.style.padding='0';var bq=document.createElement('blockquote');bq.className='instagram-media';bq.setAttribute('data-instgrm-permalink',CHALLENGE_VIDEO);bq.setAttribute('data-instgrm-version','14');bq.style.cssText='margin:0 auto;width:100%;min-width:326px;max-width:540px;border:0;border-radius:18px;background:#fff';cv.appendChild(bq);if(!window.instgrm){var e=document.createElement('script');e.async=true;e.src='https://www.instagram.com/embed.js';document.body.appendChild(e);}else{window.instgrm.Embeds.process();}}
-document.getElementById('challenge-form').addEventListener('submit',function(ev){
+if(CHALLENGE_VIDEO&&document.getElementById('challenge-video')){var cv=document.getElementById('challenge-video');cv.innerHTML='';cv.style.aspectRatio='auto';cv.style.overflow='visible';cv.style.border='0';cv.style.background='transparent';cv.style.padding='0';var bq=document.createElement('blockquote');bq.className='instagram-media';bq.setAttribute('data-instgrm-permalink',CHALLENGE_VIDEO);bq.setAttribute('data-instgrm-version','14');bq.style.cssText='margin:0 auto;width:100%;min-width:326px;max-width:540px;border:0;border-radius:18px;background:#fff';cv.appendChild(bq);if(!window.instgrm){var e=document.createElement('script');e.async=true;e.src='https://www.instagram.com/embed.js';document.body.appendChild(e);}else{window.instgrm.Embeds.process();}}
+(document.getElementById('challenge-form')||document.createElement('form')).addEventListener('submit',function(ev){
 ev.preventDefault();var f=ev.target,d={name:f.name.value,phone:f.phone.value,email:f.email.value,goal:f.goal.value};
 var msg=document.getElementById('form-msg');
 track('challenge_signup');sendToSheet(Object.assign({type:'challenge',lang:document.documentElement.lang},d));
@@ -395,5 +397,12 @@ m.addEventListener("click",function(e){if(e.target===m)close();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.style.display==="flex")close();});})();
 </script>
 <script>document.getElementById("news-form").addEventListener("submit",function(e){e.preventDefault();var f=e.target;track("newsletter_signup");sendToSheet({type:"newsletter",email:f.email.value,lang:document.documentElement.lang});document.getElementById("news-msg").textContent=document.documentElement.lang==="ar"?"شكراً! تم اشتراكك، وبيوصلك أول إيميل قريباً.":"Thank you! You're subscribed. Look out for our first email soon.";f.reset();});</script>
+
+<script>
+document.getElementById('fit-form').addEventListener('submit',function(ev){ev.preventDefault();var f=ev.target;
+var d={type:'fitclub',lang:'en',name:f.name.value,whatsapp:f.whatsapp.value,email:f.email.value};
+track('fitclub_signup');sendToSheet(d);
+f.innerHTML='<h3 style="margin:0;font-family:Montserrat,sans-serif;font-weight:900;font-size:26px;color:#FFD400">You\'re on the list! 🎉</h3><p style="margin:0;font-size:16px;color:#BDBDBD;line-height:1.55">We\'ll message you first with Fit Club dates and early spots. Follow @meta_mov for updates.</p>';});
+</script>
 </body>
 </html>
