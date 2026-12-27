@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, viewport-fit=cover">
 <title>Meta Mov · Movement for real life · Riyadh</title>
 <meta name="description" content="Helping busy people in Riyadh move more. Meta Mov Fit Club: bootcamp-style sessions with Mazen, starting in the new year. Register to hear first.">
+<link href="https://fonts.googleapis.com/css2?family=Sedgwick+Ave+Display&family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="icon" href="icon.png">
 <style>html{scroll-behavior:smooth}
 html,body{overflow-x:hidden}
@@ -113,27 +114,70 @@ else if(a.getAttribute("href")==="#join"||a.getAttribute("href")==="#challenge"|
 </header>
 
 <!-- FIT CLUB -->
-<section id="fitclub" style="padding: 32px 0 72px">
+<style>
+#fitclub{position:relative;overflow:hidden;background:#111 url(fitclub.svg) center 65%/cover no-repeat;padding:72px 0 88px}
+#fitclub:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,17,17,.92) 0%,rgba(17,17,17,.7) 50%,rgba(17,17,17,.35) 100%)}
+[dir=rtl] #fitclub:before{background:linear-gradient(270deg,rgba(17,17,17,.92) 0%,rgba(17,17,17,.7) 50%,rgba(17,17,17,.35) 100%)}
+#fitclub .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.fc-badge{display:inline-flex;align-items:center;gap:8px;background:#FFD400;color:#111;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:8px 14px;border-radius:999px;align-self:flex-start}
+.fc-badge i{width:8px;height:8px;border-radius:50%;background:#111;animation:fcp 1.4s infinite}
+@keyframes fcp{50%{opacity:.2}}
+.fc-logo{position:relative;max-width:560px;margin:6px 0 -6px}
+.fc-logo svg{width:100%;display:block;overflow:visible}
+.fc-tag{position:absolute;left:4%;top:2%;font-family:'Permanent Marker',cursive;color:#F7F7F7;font-size:clamp(20px,3vw,30px);transform:rotate(-8deg);z-index:2}
+.g{direction:ltr;font-family:'Sedgwick Ave Display','Permanent Marker',cursive;font-size:150px}
+.g1{fill:#FFD400}.g2{fill:none;stroke:#111;stroke-width:18;stroke-linejoin:round}.g3{fill:#111;stroke:#F7F7F7;stroke-width:30;stroke-linejoin:round;transform:translate(8px,8px)}
+.fc-chips{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.fc-chips li{border:1.5px solid #FFD400;color:#FFD400;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700}
+#fit-form{background:rgba(17,17,17,.94);border:2px solid #FFD400;border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+#fcbar{display:none}
+@media (max-width:820px){
+#fitclub{padding:28px 0 40px;background-position:58% 0;background-size:auto 560px;background-repeat:no-repeat}
+#fitclub:before{background:linear-gradient(180deg,rgba(17,17,17,.25) 0,rgba(17,17,17,.75) 300px,#111 470px)!important}
+#fitclub .wrap{grid-template-columns:1fr;gap:28px}
+.fc-logo{margin-top:150px}
+#fcbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;align-items:center;justify-content:space-between;gap:10px;background:#FFD400;color:#111;border-radius:999px;padding:8px 8px 8px 20px;box-shadow:0 10px 30px rgba(0,0,0,.5);text-decoration:none;font-weight:800;font-size:15px;transition:transform .3s,opacity .3s}
+[dir=rtl] #fcbar{padding:8px 20px 8px 8px}
+#fcbar b{background:#111;color:#FFD400;border-radius:999px;padding:11px 18px;font-size:14px}
+#fcbar.off{transform:translateY(140%);opacity:0;pointer-events:none}
+footer{padding-bottom:96px!important}
+}
+</style>
+<section id="fitclub">
 <div class="wrap">
-<div class="grid2 pad-m" style="background: #FFD400; color: #111111; border-radius: 28px; padding: 48px; align-items: center">
-<div style="display: flex; flex-direction: column; gap: 20px">
-<img src="fitclub.svg" alt="Sunrise bootcamp on a Riyadh farm" style="width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 70%; border-radius: 18px; display: block">
-<span style="font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase">New for 2027 · Riyadh</span>
-<h2 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 64px; line-height: 0.95; text-transform: uppercase">Meta Mov<br><span style="color: #111111">Fit Club</span></h2>
-<p style="margin: 0; font-size: 18px; line-height: 1.55">Bootcamp-style group sessions with Mazen, starting in the new year. Early mornings, all levels, done before work and before the heat. Sweat together, then get on with your day.</p>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 700"><li style="background: #111111; color: #F7F7F7; border-radius: 999px; padding: 8px 14px">Bootcamp</li><li style="background: #111111; color: #F7F7F7; border-radius: 999px; padding: 8px 14px">All levels</li><li style="background: #111111; color: #F7F7F7; border-radius: 999px; padding: 8px 14px">Early mornings</li><li style="background: #111111; color: #F7F7F7; border-radius: 999px; padding: 8px 14px">Community</li></ul>
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span class="fc-badge"><i></i>Coming soon · New for 2027</span>
+<div class="fc-logo" aria-label="Meta Mov Fit Club" role="img" dir="ltr">
+<span class="fc-tag">Meta Mov</span>
+<svg viewBox="0 0 620 230" aria-hidden="true" direction="ltr" style="direction:ltr;unicode-bidi:isolate">
+<g transform="rotate(-6 310 115)">
+<text x="310" y="150" text-anchor="middle" class="g g3">Fit Club</text>
+<text x="310" y="150" text-anchor="middle" class="g g2">Fit Club</text>
+<text x="310" y="150" text-anchor="middle" class="g g1">Fit Club</text>
+<g fill="#FFD400"><path d="M150 158 q4 0 4 6 v26 a4 4 0 0 1 -8 0 v-26 q0 -6 4 -6z"/><path d="M265 162 q3 0 3 5 v40 a3 3 0 0 1 -6 0 v-40 q0 -5 3 -5z"/><path d="M398 160 q4 0 4 6 v18 a4 4 0 0 1 -8 0 v-18 q0 -6 4 -6z"/><path d="M480 150 q3 0 3 5 v32 a3 3 0 0 1 -6 0 v-32 q0 -5 3 -5z"/><circle cx="150" cy="194" r="5"/><circle cx="265" cy="211" r="4"/><circle cx="480" cy="191" r="4"/></g>
+<g fill="#FFD400" opacity=".7"><circle cx="60" cy="70" r="3"/><circle cx="76" cy="52" r="2"/><circle cx="560" cy="60" r="3"/><circle cx="584" cy="84" r="2"/><circle cx="545" cy="40" r="1.6"/><circle cx="90" cy="168" r="2"/></g>
+</g></svg></div>
+<p style="margin: 0; font-size: 19px; line-height: 1.55; color: #E6E6E6; max-width: 520px">Bootcamp-style group sessions with Mazen on a farm on the edge of Riyadh. Sunrise starts, all levels, done before work and before the heat.</p>
+<ul class="fc-chips"><li>Bootcamp</li><li>Farm sessions</li><li>All levels</li><li>Sunrise</li></ul>
 </div>
-<form id="fit-form" style="background: #111111; color: #F7F7F7; border-radius: 22px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
-<h3 style="margin: 0; font-family: Montserrat, sans-serif; font-weight: 900; font-size: 26px; color: #FFD400">Register to hear first</h3>
-<p style="margin: 0; font-size: 15px; color: #BDBDBD">Be first to get dates, location and early spots. No spam.</p>
-<input name="name" required placeholder="Name" aria-label="Name" style="font: inherit; padding: 15px 16px; border-radius: 12px; border: 1.5px solid #111111; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box">
-<input name="whatsapp" type="tel" required placeholder="WhatsApp number" aria-label="WhatsApp number" style="font: inherit; padding: 15px 16px; border-radius: 12px; border: 1.5px solid #111111; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box">
-<input name="email" type="email" placeholder="Email (optional)" aria-label="Email (optional)" style="font: inherit; padding: 15px 16px; border-radius: 12px; border: 1.5px solid #111111; background: #FFFFFF; color: #111111; width: 100%; box-sizing: border-box">
-<button type="submit" style="font: inherit; font-weight: 800; background: #FFD400; color: #111111; border: 0; border-radius: 999px; padding: 16px; cursor: pointer; font-size: 16px">Register interest</button>
+<form id="fit-form">
+<h3 style="margin: 0; font-family: Montserrat, Cairo, sans-serif; font-weight: 900; font-size: 30px; color: #FFD400; text-transform: uppercase">Be first to hear</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.5; color: #BDBDBD">Spots will be limited. Register now for dates, location and early access.</p>
+<input name="name" required placeholder="Name" aria-label="Name" style="font: inherit; padding: 15px 16px; border-radius: 12px; border: 1.5px solid #3A3A3A; background: #1E1E1E; color: #F7F7F7; width: 100%; box-sizing: border-box; font-size: 16px">
+<input name="whatsapp" type="tel" required placeholder="WhatsApp number" aria-label="WhatsApp number" style="font: inherit; padding: 15px 16px; border-radius: 12px; border: 1.5px solid #3A3A3A; background: #1E1E1E; color: #F7F7F7; width: 100%; box-sizing: border-box; font-size: 16px">
+<input name="email" type="email" placeholder="Email (optional)" aria-label="Email (optional)" style="font: inherit; padding: 15px 16px; border-radius: 12px; border: 1.5px solid #3A3A3A; background: #1E1E1E; color: #F7F7F7; width: 100%; box-sizing: border-box; font-size: 16px">
+<button type="submit" style="font: inherit; font-weight: 800; background: #FFD400; color: #111111; border: 0; border-radius: 999px; padding: 17px; cursor: pointer; font-size: 17px">Sign me up →</button>
+<p style="margin: 0; font-size: 12px; color: #8A8A8A; text-align: center">Free to register. No spam.</p>
 </form>
 </div>
-</div>
 </section>
+<a id="fcbar" href="#fit-form"><span>🔥 Fit Club coming soon</span><b>Sign up</b></a>
+<script>
+(function(){var bar=document.getElementById('fcbar'),fm=document.getElementById('fit-form');if(!('IntersectionObserver' in window))return;
+var vis=false,top=true;new IntersectionObserver(function(e){vis=e[0].isIntersecting;up()}).observe(fm);
+function up(){bar.classList.toggle('off',vis||scrollY<250||fm.dataset.done)}addEventListener('scroll',up,{passive:true});up();
+fm.addEventListener('submit',function(){fm.dataset.done=1;up()});bar.addEventListener('click',function(){track('cta_click',{label:'sticky_fitclub'})});})();
+</script>
 
 <!-- HERO -->
 <section id="top" class="hero" style="padding: 88px 0 72px">
